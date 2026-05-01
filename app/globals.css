@@ -3,25 +3,136 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0A0705;
+  --surface: #110E0A;
+  --card: #1A1510;
+  --border: #2A2218;
+  --gold: #C8973A;
+  --gold2: #E8B86D;
+  --cream: #F5EDD6;
+  --text: #EDE8DF;
+  --muted: #6B6355;
+  --red: #E05252;
+  --green: #4CAF7D;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: auto;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.no-cursor * {
+  cursor: auto !important;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: #0A0705;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+.pricing-card {
+  border: 1px solid #2A2218;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover {
+  border: 1px solid #C8973A !important;
+  box-shadow: 0 0 30px rgba(200,151,58,0.15),
+              inset 0 0 30px rgba(200,151,58,0.03);
+}
+
+.pricing-card-featured {
+  border: 2px solid #C8973A;
+  box-shadow: 0 0 20px rgba(200,151,58,0.1);
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card-featured:hover {
+  box-shadow: 0 0 50px rgba(200,151,58,0.3),
+              inset 0 0 40px rgba(200,151,58,0.06);
+}
+
+@keyframes characterIdle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.character-idle {
+  animation: characterIdle 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -4px; }
+}
+@layer utilities {
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  
+  .preserve-3d {
+    transform-style: preserve-3d;
   }
 }

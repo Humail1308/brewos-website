@@ -9,8 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        bg: "#0A0705",
+        surface: "#110E0A",
+        card: "#1A1510",
+        border: "#2A2218",
+        gold: "#C8973A",
+        gold2: "#E8B86D",
+        cream: "#F5EDD6",
+        text: "#EDE8DF",
+        muted: "#6B6355",
+        red: "#E05252",
+        green: "#4CAF7D",
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "serif"],
+        body: ["var(--font-body)", "sans-serif"],
       },
     },
   },
